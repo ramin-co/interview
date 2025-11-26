@@ -88,3 +88,54 @@ Based on the category structure provided earlier:
 Is this title a Category, Subcategory, or ChildCategory?
 If it is a Subcategory or ChildCategory, specify which Category it belongs to.
 If it is a ChildCategory, identify its parent Subcategory as well. */
+
+
+
+function findCategory(categories, title) {
+  title = title.toLowerCase()
+  for (const category of categories) {
+    // Level 1: Category
+    if (category.title.toLowerCase().includes(title)) {
+      return {
+        level: "Category",
+        category,
+        subCategory: null,
+        childCategory: null,
+        path: [category.title],
+      };
+    }
+
+    // Level 2: Subcategories
+    for (const sub of category.subCategories) {
+      if (sub.title.toLowerCase().includes(title)) {
+        return {
+          level: "Subcategory",
+          category,
+          subCategory: sub,
+          childCategory: null,
+          path: [category.title, sub.title],
+        };
+      }
+
+      // Level 3: Child categories
+      for (const child of sub.childCategories) {
+        if (child.title.toLowerCase().includes(title)) {
+          return {
+            level: "ChildCategory",
+            category,
+            subCategory: sub,
+            childCategory: child,
+            path: [category.title, sub.title, child.title],
+          };
+        }
+      }
+    }
+  }
+
+  return null; 
+}
+
+console.log(findCategory(categories, "Routers"))
+console.log(findCategory(categories, "Copper"))
+console.log(findCategory(categories, "HVAC"))
+console.log(findCategory(categories, "Structured Cabling"))
